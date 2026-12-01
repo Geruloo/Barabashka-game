@@ -23,7 +23,7 @@ colors = {
         'hsv_lower': [(20, 100, 100)],
         'hsv_upper': [(35, 255, 255)]
     },
-    'magenta': {
+    'magenta'  : {
         'bgr': (255, 0, 255),
         'hsv_lower': [(140, 50, 50)],
         'hsv_upper': [(170, 255, 255)]
