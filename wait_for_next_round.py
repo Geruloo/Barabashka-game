@@ -13,7 +13,6 @@ def detect_hands():
             hands_up=True
         else:
             hands_up=False
-    print(hands_up)
     return hands_up
 
 
@@ -21,9 +20,13 @@ def wait_hands_up():
     start=time.time()
     while time.time()-start<3:
         if not detect_hands():
+            if time.time()-start>0.5:
+                print("Keep hands up!")
             start = time.time()
+        else:
+            sec=3-int(time.time()-start)
+            print(sec)
 
 print("program started")
-
 wait_hands_up()
 print("Next round")
