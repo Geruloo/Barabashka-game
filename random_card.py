@@ -1,6 +1,8 @@
 import pygame
 import random
 import sys
+import cv2
+import numpy as np
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
@@ -30,17 +32,52 @@ loaded_images = [img0, img1, img2, img3, img4,
     img5, img6, img7, img8, img9,
     img10, img11, img12, img13, img14,
     img15, img16, img17, img18, img19]
+#new 10 random cards
+img20 = pygame.image.load('img/img_20.png').convert_alpha()
+img21 = pygame.image.load('img/img_21.png').convert_alpha()
+img22 = pygame.image.load('img/img_22.png').convert_alpha()
+img23 = pygame.image.load('img/img_23.png').convert_alpha()
+img24 = pygame.image.load('img/img_24.png').convert_alpha()
+img25 = pygame.image.load('img/img_25.png').convert_alpha()
+img26 = pygame.image.load('img/img_26.png').convert_alpha()
+img27 = pygame.image.load('img/img_27.png').convert_alpha()
+loaded_images += [img20, img21, img22, img23, img24, img25, img26, img27]
+
+
+def cut_white_background(surface, threshold=240):
+    arr = pygame.surfarray.array3d(surface)
+    arr = np.transpose(arr, (1, 0, 2))
+    bgr = cv2.cvtColor(arr, cv2.COLOR_RGB2BGR)
+
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    _, thresh = cv2.threshold(gray, threshold, 255, cv2.THRESH_BINARY_INV)
+
+    contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+    mask = np.zeros(gray.shape, dtype=np.uint8)
+    cv2.drawContours(mask, contours, -1, 255, thickness=cv2.FILLED)
+
+    rgba = np.dstack([arr, mask])
+    return pygame.image.frombuffer(rgba.tobytes(), (rgba.shape[1], rgba.shape[0]), "RGBA").convert_alpha()
+
+
+loaded_images = [cut_white_background(s) for s in loaded_images]
 
 random_img = random.choice(loaded_images)
 rotated_image = pygame.transform.rotate(random_img, 90)
 image_rect = rotated_image.get_rect(center=(400, 300))
 
-screen.fill((0, 0, 0))
-screen.blit(rotated_image, image_rect)
-pygame.display.flip()
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            running = False
 
-pygame.event.pump()
-pygame.time.wait(5000)
+    screen.fill((0, 0, 0))
+    screen.blit(rotated_image, image_rect)
+    pygame.display.flip()
 
 pygame.quit()
 sys.exit()
