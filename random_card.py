@@ -1,6 +1,5 @@
 import pygame
 import random
-import sys
 import cv2
 import numpy as np
 from answers import answers
@@ -25,25 +24,21 @@ def new_card():
     number = random.randint(1, len(answers))
     card = pygame.image.load(f'Cards/card_{number}.png')
     card = cut_white_background(card)
-    card = pygame.transform.rotate(card, 90)
+    card = pygame.transform.rotozoom(card, 90, 600 / card.get_width())
     return card, answers[number]
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
+font = pygame.font.SysFont('arial', 100)
 
-card, answer = new_card()
-
-running = True
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            card, answer = new_card()
-
+def show_card(card):
     screen.fill((0, 0, 0))
     screen.blit(card, card.get_rect(center=(400, 300)))
     pygame.display.flip()
 
-pygame.quit()
-sys.exit()
+def show_text(text):
+    picture = font.render(text, True, (255, 255, 255))
+    screen.fill((0, 0, 0))
+    screen.blit(picture, picture.get_rect(center=(400, 300)))
+    pygame.display.flip()
+    pygame.time.wait(2000)
