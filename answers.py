@@ -6,7 +6,6 @@ answers = {
     5: 'mouse',
     6: 'bottle',
     7: 'mouse',
-    8: 'ghost',
     9: 'book',
     10: 'bottle',
     11: 'ghost',

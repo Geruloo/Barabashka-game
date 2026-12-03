@@ -21,7 +21,7 @@ def cut_white_background(surface, threshold=240):
     return pygame.image.frombuffer(rgba.tobytes(), (rgba.shape[1], rgba.shape[0]), "RGBA").convert_alpha()
 
 def new_card():
-    number = random.randint(1, len(answers))
+    number = random.choice(list(answers))
     card = pygame.image.load(f'Cards/card_{number}.png')
     card = cut_white_background(card)
     card = pygame.transform.rotozoom(card, 90, 600 / card.get_width())
