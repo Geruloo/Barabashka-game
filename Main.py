@@ -1,34 +1,30 @@
 import cv2
-import mediapipe as mp
 from wait_for_next_round import*
 from random_card import*
 from indentify_object import*
 
-pl1_points=0
-pl2_points=0
-while pl1_points<10 and pl2_points<10:
+cv2.namedWindow('camera',cv2.WINDOW_NORMAL)
+cv2.resizeWindow('camera',half,int(half*cap.get(cv2.CAP_PROP_FRAME_HEIGHT)/cap.get(cv2.CAP_PROP_FRAME_WIDTH)))
+cv2.moveWindow('camera',0,0)
+
+while points[0]<10 and points[1]<10:
     wait_hands_up()
-    show_text('Next round')
+    show_text('Next round',(0,170,255))
     card,answer=new_card()
     show_card(card)
     item,player=wait_item()
     if item==answer:
-        show_text('player '+str(player)+' right')
-        if player==1:
-            pl1_points+=1
-        else:
-            pl2_points+=1
+        show_text('right',(0,220,0))
     else:
-        show_text('player '+str(player)+' wrong')
-        show_text('correct: '+str(answer))
+        show_text('wrong',(255,50,50),'correct: '+answer,(255,220,0))
         if player==1:
-            pl2_points+=1
+            player=2
         else:
-            pl1_points+=1
-    show_text('player 1 points:'+str(pl1_points))
-    show_text('player 2 points:'+str(pl2_points))
+            player=1
+    points[player-1]+=1
+    show_text('point to player '+str(player),(255,220,0))
 
-if pl1_points==10:
-    show_text('player 1 wins!')
+if points[0]==10:
+    show_text('player 1 wins!',(255,215,0))
 else:
-    show_text('player 2 wins!')
+    show_text('player 2 wins!',(255,215,0))
