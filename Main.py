@@ -1,3 +1,5 @@
+from lobbywindow import*
+lobby()
 import cv2
 from wait_for_next_round import*
 from random_card import*
