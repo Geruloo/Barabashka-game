@@ -33,4 +33,4 @@ if points[0]==10:
     winsound.PlaySound('game-won.mp3', winsound.SND_FILENAME | winsound.SND_ASYNC)
 else:
     show_text('player 2 wins!',(255,215,0))
-    winsound.PlaySound('game-won1.mp3', winsound.SND_FILENAME | winsound.SND_ASYNC)
+    winsound.PlaySound('game-won2.mp3', winsound.SND_FILENAME | winsound.SND_ASYNC)
