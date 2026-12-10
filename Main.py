@@ -4,6 +4,8 @@ import cv2
 from wait_for_next_round import*
 from random_card import*
 from indentify_object import*
+import winsound
+import time
 
 cv2.namedWindow('camera',cv2.WINDOW_NORMAL)
 cv2.resizeWindow('camera',half,int(half*cap.get(cv2.CAP_PROP_FRAME_HEIGHT)/cap.get(cv2.CAP_PROP_FRAME_WIDTH)))
@@ -28,5 +30,7 @@ while points[0]<10 and points[1]<10:
 
 if points[0]==10:
     show_text('player 1 wins!',(255,215,0))
+    winsound.PlaySound('game-won.mp3', winsound.SND_FILENAME | winsound.SND_ASYNC)
 else:
     show_text('player 2 wins!',(255,215,0))
+    winsound.PlaySound('game-won1.mp3', winsound.SND_FILENAME | winsound.SND_ASYNC)
