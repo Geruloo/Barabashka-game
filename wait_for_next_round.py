@@ -15,14 +15,9 @@ def detect_hands(frame):
     r=model(frame,verbose=False)[0]
     if len(r.boxes)!=2:
         return 'Need 2 players!'
-    left=0
     for p,b in zip(r.keypoints.xy,r.boxes.xyxy):
         if not(0<p[9][1]<p[5][1] and 0<p[10][1]<p[6][1]):
             return 'Keep hands up!'
-        if (b[0]+b[2])/2<frame.shape[1]/2:
-            left+=1
-    if left!=1:
-        return 'One per side!'
     return ''
 
 def wait_hands_up():
