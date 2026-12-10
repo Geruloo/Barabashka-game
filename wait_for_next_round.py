@@ -13,19 +13,26 @@ def draw_points(frame):
 
 def detect_hands(frame):
     r=model(frame,verbose=False)[0]
-    for p in r.keypoints.xy:
+    if len(r.boxes)!=2:
+        return 'Need 2 players!'
+    left=0
+    for p,b in zip(r.keypoints.xy,r.boxes.xyxy):
         if not(0<p[9][1]<p[5][1] and 0<p[10][1]<p[6][1]):
-            return False
-    return len(r.boxes)>0
+            return 'Keep hands up!'
+        if (b[0]+b[2])/2<frame.shape[1]/2:
+            left+=1
+    if left!=1:
+        return 'One per side!'
+    return ''
 
 def wait_hands_up():
     start=time.time()
     while time.time()-start<3:
         frame=cv2.flip(cap.read()[1],1)
-        if detect_hands(frame):
+        text=detect_hands(frame)
+        if text=='':
             text=str(3-int(time.time()-start))
         else:
-            text='Keep hands up!'
             start=time.time()
         cv2.putText(frame,text,(40,120),cv2.FONT_HERSHEY_SIMPLEX,2,(0,0,255),6)
         draw_points(frame)
