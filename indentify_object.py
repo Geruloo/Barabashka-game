@@ -12,14 +12,15 @@ hands=vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
 
 def in_hand(frame, x1, y1, x2, y2):
     x, y = (x1 + x2) // 2, (y1 + y2) // 2
-    size = 3 * max(x2 - x1, y2 - y1)
-    left, top = max(x - size, 0), max(y - size, 0)
-    part = cv2.cvtColor(frame[top:y + size, left:x + size], cv2.COLOR_BGR2RGB)
-    h, w = part.shape[:2]
-    for hand in hands.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=part)).hand_landmarks:
-        for p in hand:
-            if x1 < left + p.x * w < x2 and y1 < top + p.y * h < y2:
-                return True
+    for k in 3, 2, 1.5:
+        size = int(k * max(x2 - x1, y2 - y1))
+        left, top = max(x - size, 0), max(y - size, 0)
+        part = cv2.cvtColor(frame[top:y + size, left:x + size], cv2.COLOR_BGR2RGB)
+        h, w = part.shape[:2]
+        for hand in hands.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=part)).hand_landmarks:
+            for p in hand:
+                if x1 < left + p.x * w < x2 and y1 < top + p.y * h < y2:
+                    return True
     return False
 
 def item_in_hand():
